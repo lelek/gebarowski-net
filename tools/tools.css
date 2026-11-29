@@ -640,12 +640,17 @@ footer {
 }
 
 @media (max-width: 720px) {
+    :root {
+        --option-columns: repeat(5, minmax(0, 1fr));
+        --options-width: 100%;
+    }
+
     .scale-header {
         display: none;
     }
 
     .question {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .scale-ends {
