@@ -1,6 +1,7 @@
 import data from './data.js';
 import { resolveRanking, joinWithAnd, pickedOrderMarkup } from './ranking.js';
 import { readSaved, save, forget } from './storage.js';
+import { countEvent } from './stats.js';
 
 const { types, items, answers: answerLabels, itemsPerScreen } = data.interests;
 const STORAGE_KEY = 'interests';
@@ -167,6 +168,7 @@ function showResult() {
     form.hidden = true;
     result.hidden = false;
     renderResult();
+    countEvent('wynik-zainteresowania');
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 

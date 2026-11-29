@@ -1,6 +1,7 @@
 import data from './data.js';
 import { resolveRanking, joinWithAnd, pickedOrderMarkup } from './ranking.js';
 import { readSaved, save, forget } from './storage.js';
+import { countEvent } from './stats.js';
 
 const { sentences, values, columns, sentencesPerColumn } = data.workValues;
 const STORAGE_KEY = 'work-values';
@@ -159,6 +160,7 @@ function showResult() {
     form.hidden = true;
     result.hidden = false;
     renderResult();
+    countEvent('wynik-wartosci');
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
