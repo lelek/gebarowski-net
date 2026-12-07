@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Do druku | Paweł Gębarowski</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --fg: #222222;
+            --muted: #56636b;
+            --line: #e2e9ed;
+            --mark: #22d3ff;
+            --link: #08799e;
+            --font: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+            --size-title: 2rem;
+            --size-text: 1.0625rem;
+            --size-small: 0.9rem;
+            --weight-normal: 400;
+            --weight-bold: 600;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            color: var(--fg);
+            font-family: var(--font);
+            font-size: var(--size-text);
+            font-weight: var(--weight-normal);
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 36rem;
+            margin: 0 auto;
+            padding: 32px 16px;
+            display: grid;
+            gap: 24px;
+        }
+
+        img { display: block; height: 30px; width: auto; }
+
+        h1 {
+            margin: 0;
+            padding-bottom: 16px;
+            border-bottom: 3px solid var(--mark);
+            font-size: var(--size-title);
+            font-weight: var(--weight-bold);
+            line-height: 1.25;
+        }
+
+        ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+
+        a.file {
+            display: grid;
+            gap: 2px;
+            padding: 16px 20px;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--mark);
+            border-radius: 6px;
+            color: var(--link);
+            font-weight: var(--weight-bold);
+            text-decoration: none;
+        }
+
+        a.file:hover, a.file:focus-visible { border-color: var(--mark); }
+
+        a.file span { color: var(--muted); font-size: var(--size-small); font-weight: var(--weight-normal); }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="../index.html" aria-label="gebarowski.net, strona główna"><img src="../logo-small.svg" alt="gebarowski.net"></a>
+        <h1>Do druku</h1>
+        <ul>
+            <li><a class="file" href="zestaw-uczestnika.pdf">Zestaw uczestnika<span>12 stron A4, druk dwustronny, zszyć</span></a></li>
+            <li><a class="file" href="ankieta.pdf">Ankieta po warsztacie<span>1 strona A4, osobno</span></a></li>
+        </ul>
+    </main>
+</body>
+</html>
