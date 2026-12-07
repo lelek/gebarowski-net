@@ -2,9 +2,9 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratorium Twojej przyszłości</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,6 @@ img { display: block; max-width: 100%; }
   font-family: var(--display); font-weight: 600; font-size: 17px;
   background: var(--surface); border-radius: 999px; padding: 6px 14px;
 }
-.slot { font-size: 22px; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
 
 h1, h2 { font-family: var(--display); font-weight: 600; color: var(--ink); text-wrap: balance; }
 h2 { font-size: 64px; line-height: 1.08; letter-spacing: -0.02em; max-width: 24ch; }
@@ -103,8 +102,8 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 
 /* lista punktów z kropką w kolorze modułu */
 .dots { list-style: none; display: flex; flex-direction: column; gap: 26px; }
-.dots li { display: grid; grid-template-columns: 22px 1fr; column-gap: 22px; align-items: baseline; }
-.dots li::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--mod-d); transform: translateY(3px); }
+.dots li { display: grid; grid-template-columns: 10px 1fr; column-gap: 18px; align-items: baseline; }
+.dots li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mod-d); transform: translateY(-5px); }
 .dots h3 { font-size: 34px; }
 .dots p { font-size: 28px; color: var(--ink-2); margin-top: 4px; }
 
@@ -219,6 +218,11 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 .t-ctrl button:hover { background: rgba(255,255,255,.45); }
 .t-ctrl button.go:hover { background: #3A3658; }
 .t-hint { font-size: 17px; color: var(--ink-2); margin-top: 14px; }
+.timer.compact { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 18px 28px; }
+.timer.compact .t-label, .timer.compact .t-hint { display: none; }
+.timer.compact .t-digits { font-size: 56px; margin: 0; }
+.timer.compact .t-ctrl { margin-top: 0; }
+.timer.compact .t-track { order: 1; flex-basis: 100%; height: 8px; }
 .timer.paused .t-digits { opacity: .5; }
 .timer.ended { background: var(--ink); color: var(--mod); }
 .timer.ended .t-label span:last-child, .timer.ended .t-hint { color: var(--mod); opacity: .8; }
@@ -235,22 +239,22 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 .brk-side p { margin-top: 20px; font-size: 32px; color: var(--ink-2); }
 
 /* ==========================================================================
-   MATRYCA 2x2 (slajd 17): osie zgodne z ćwiartkami
+   MATRYCA (slajd 28): dwie neutralne osie, bez nazw ćwiartek
    ========================================================================== */
 .mx-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 420px; gap: 44px; }
 .mx { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: 1fr 56px; min-height: 0; }
 .mx-y { position: relative; }
 .mx-y span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-90deg); white-space: nowrap; font-size: 22px; font-weight: 700; }
-.mx-y span::after { content: "  →"; white-space: pre; }
 .mx-x { grid-column: 2; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
-.mx-x::after { content: "  →"; white-space: pre; }
-.mx-q { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; }
-.q { border-radius: var(--r-l); padding: 22px 28px; display: flex; flex-direction: column; }
-.q h3 { font-family: var(--display); font-weight: 600; font-size: 32px; }
-.q p { font-size: 24px; color: var(--ink-2); margin-top: 8px; line-height: 1.3; }
-.q .ax { margin-top: auto; font-size: 20px; font-weight: 700; color: var(--ink-2); }
-.q-veg { background: var(--fog); } .q-cage { background: var(--butter); }
-.q-haven { background: var(--sky); } .q-lev { background: var(--sage); }
+.mx-field { position: relative; border-radius: var(--r-l); background: var(--surface); }
+.mx-field::before, .mx-field::after { content: ""; position: absolute; background: var(--ink-2); }
+.mx-field::before { left: 50%; top: 24px; bottom: 24px; width: 3px; transform: translateX(-50%); }
+.mx-field::after { top: 50%; left: 24px; right: 24px; height: 3px; transform: translateY(-50%); }
+.pole { position: absolute; z-index: 1; max-width: 220px; padding: 6px 12px; background: var(--surface); font-size: 22px; line-height: 1.3; color: var(--ink-2); text-align: center; }
+.pole.top { top: 12px; left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; }
+.pole.bottom { bottom: 12px; left: 50%; transform: translateX(-50%); max-width: none; white-space: nowrap; }
+.pole.left { left: 12px; top: 50%; transform: translateY(-50%); }
+.pole.right { right: 12px; top: 50%; transform: translateY(-50%); }
 .mx-side .panel { padding: 32px 34px; }
 .mx-side ol { list-style: none; counter-reset: k; display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
 .mx-side li { counter-increment: k; font-size: 26px; line-height: 1.3; color: var(--ink-2); display: grid; grid-template-columns: 40px 1fr; }
@@ -261,7 +265,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
    KASKADA (slajd 19)
    ========================================================================== */
 .cascade { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-/* odsłanianie krok po kroku (Dalej / spacja / kliknięcie): slajdy 06–15, 29 */
+/* odsłanianie krok po kroku (Dalej / spacja / kliknięcie): slajdy 06–16, 30 */
 .reveal-item { opacity: .14; filter: grayscale(1); transform: translateY(8px); transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
 .reveal-item.revealed { opacity: 1; filter: none; transform: none; }
 .cascade .reveal-item { border-radius: var(--r-xl); padding: 36px 36px 32px; display: flex; flex-direction: column; }
@@ -276,11 +280,6 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 /* ==========================================================================
    MODUŁ II: etykiety dowodów, układ trudności, wzór na koszt
    ========================================================================== */
-.evs { display: flex; align-items: center; gap: 12px; }
-.ev { border-radius: 999px; padding: 6px 16px; font-size: 20px; font-weight: 700; color: var(--ink); }
-.ev-dane { background: var(--sage); }
-.ev-hip { background: var(--butter); }
-.ev-exp { background: var(--lilac); }
 .f-sage { background: var(--sage); }
 .f-peach { background: var(--peach); }
 .f-sky { background: var(--sky); }
@@ -314,10 +313,8 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 /* ==========================================================================
    ZAMKNIĘCIE
    ========================================================================== */
-.thesis { font-family: var(--display); font-weight: 600; font-size: 50px; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
 .qr { background: var(--surface); border-radius: var(--r-l); width: 280px; height: 280px; padding: 16px; display: grid; place-items: center; }
 .qr img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-.qr .empty { font-size: 20px; color: var(--mute); text-align: center; line-height: 1.4; }
 
 /* ==========================================================================
    DOLNY PASEK
@@ -360,7 +357,8 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 .hud-now div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hud-now .nx { font-weight: 400; color: #A9A5C2; font-size: 15px; }
 .hud-time { font-size: 15px; text-align: right; line-height: 1.5; font-variant-numeric: tabular-nums; }
-.hud-time strong { font-size: 19px; }
+.hud-time strong { font-size: 19px; white-space: nowrap; }
+.hud-time strong.over { color: var(--peach); }
 .hud-pacing-tag { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--sage); color: var(--ink); }
 .hud-pacing-tag.behind { background: var(--peach); }
 .hud-pacing-tag.ahead { background: var(--sky); }
@@ -395,15 +393,13 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 }
 
 /* ==========================================================================
-   MODUŁ II, wersja 4: trzy style tekstu, tylko na slajdach .v4 (moduł II i slajd 16, który go kontynuuje)
+   MODUŁ II, wersja 4: trzy style tekstu, tylko na slajdach .v4 (moduł II i slajd 17, który go kontynuuje)
    ========================================================================== */
 .v4 .pill { font-weight: 700; }
-.v4 .slot { font-weight: 400; }
 .v4 .lead { font-size: 30px; }
 .v4 h3 { font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: normal; }
 .v4 .fig { font-size: 76px; white-space: nowrap; }
 .v4 .fig-l { font-size: 30px; font-weight: 700; margin-top: 20px; line-height: 1.2; }
-.v4 .ev { font-size: 22px; font-weight: 400; }
 .v4 .panel p { font-size: 26px; line-height: 1.35; color: var(--ink); font-style: normal; }
 .v4 .panel p.src, .v4 .src { font-size: 22px; line-height: 1.3; color: var(--ink-2); margin-top: auto; padding-top: 18px; font-style: normal; }
 .v4 .panel p.big-q { font-size: 40px; line-height: 1.25; font-weight: 700; }
@@ -412,13 +408,13 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 .plain .panel p.quote-big { font-weight: 400; }
 .row-4 { grid-template-columns: repeat(4, 1fr); }
 .row-4 .panel { padding: 24px 26px; }
+.row-5 { grid-template-columns: repeat(5, 1fr); }
+.row-5 .panel { padding: 24px 22px; }
 .part-no { font-family: var(--display); font-size: 56px; font-weight: 600; line-height: 1; }
 .part .panel h3 { margin-top: 14px; }
 .part .panel p { margin-top: 10px; }
-.motive .panel { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.motive .panel { display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .motive .panel p.say { font-size: 30px; font-weight: 700; line-height: 1.2; }
-.motive .panel p.note { margin-top: 10px; }
-.motive .panel p.tag { font-size: 22px; color: var(--ink-2); }
 .motive .nest { background: var(--ink); transition: background .9s ease, opacity .35s ease, transform .35s ease, filter .35s ease; }
 .motive .nest.nest-open { background: var(--bg); }
 .slide.nested { transition: opacity .35s ease; }
@@ -449,6 +445,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 .twin:not(.active) .dimension h3 { transform: translateY(var(--rise)); transition-delay: 0s; }
 .dimension h3 { transition: visibility 0s linear .8s; }
 .slide:has(+ .twin.active) .dimension h3 { visibility: hidden; transition: none; }
+  .nw { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -478,35 +475,38 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 
 <!-- 1 — PRZEDSTAWMY SIĘ (krótka runda) -->
 <section class="slide m1" data-index="1">
-  <div class="head"><span class="pill"><b>I</b>Przedstawmy się</span><span class="slot">00:00–00:25</span></div>
+  <div class="head"><span class="pill"><b>I</b>Przedstawmy się</span></div>
   <h2>Przedstawmy się</h2>
   <p class="lead">Po kolei, krótko.</p>
   <div class="body" style="margin-top:34px">
     <ol class="steps">
-      <li><div><h3>Imię albo pseudonim</h3><p>To z karteczki na ubraniu.</p></div></li>
-      <li><div><h3>Szkoła i klasa</h3></div></li>
+      <li><div><h3>Imię albo pseudonim</h3><p>To z&nbsp;karteczki na ubraniu.</p></div></li>
+      <li><div><h3>Szkoła i&nbsp;klasa / zajęcie</h3></div></li>
+      <li><div><h3>Gdzie już pracował(a)ś?</h3><p>Jeśli chcesz się podzielić.</p></div></li>
     </ol>
   </div>
 </section>
 
 <!-- 2 — KARTECZKI Z PYTANIAMI (tablica potrzeb): dostają wszyscy, pisanie dobrowolne; każdy przykleja swoje, prowadzący czyta je z tablicy -->
 <section class="slide m1" data-index="2">
-  <div class="head"><span class="pill"><b>I</b>Tablica pytań</span><span class="slot">00:00–00:25</span></div>
-  <h2>Z czym przychodzisz?</h2>
+  <div class="head"><span class="pill"><b>I</b>Tablica pytań</span></div>
+  <h2>Z&nbsp;czym przychodzisz?</h2>
   <div class="body">
-    <div style="flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:28px">
+    <div class="row-2" style="display:grid;gap:28px;align-content:start">
       <div class="panel" style="background:var(--butter)">
-        <h3>Jeśli chcesz, napisz na żółtych karteczkach, możesz bez podpisu:</h3>
-        <ul class="dots" style="margin-top:30px;--mod-d:var(--ink)">
-          <li><p style="font-weight:600">Z jakim pytaniem przychodzę?</p></li>
-          <li><p style="font-weight:600">Co jest dla mnie najtrudniejsze w wyborze?</p></li>
-          <li><p style="font-weight:600">Z czym chcę stąd wyjść?</p></li>
+        <h3>Zapisz na karteczkach</h3>
+        <ul class="dots" style="margin-top:26px;--mod-d:var(--ink)">
+          <li><p>Pytania</p></li>
+          <li><p>Trudności</p></li>
+          <li><p>Z&nbsp;czym chcę stąd wyjść</p></li>
         </ul>
       </div>
-      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center">
-        <p>Swoje karteczki przyklej na tablicy.</p>
-        <p style="margin-top:22px">Możesz dopisywać nowe przez cały warsztat.</p>
-        <p style="margin-top:22px">Na końcu spotkania omówimy je wspólnie.</p>
+      <div class="panel tint">
+        <h3>Przyklej na tablicy</h3>
+        <ul class="dots" style="margin-top:26px;--mod-d:var(--ink)">
+          <li><p>Możesz dopisywać przez cały warsztat</p></li>
+          <li><p>Na końcu omawiamy wspólnie</p></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -514,7 +514,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 
 <!-- 3 — KONTRAKT: same zasady prowadzący spisuje na flipcharcie, slajd jest tylko tłem -->
 <section class="slide m1" data-index="3">
-  <div class="head"><span class="pill"><b>I</b>Kontrakt</span><span class="slot">00:00–00:25</span></div>
+  <div class="head"><span class="pill"><b>I</b>Kontrakt</span></div>
   <h2>Nasz kontrakt</h2>
   <p class="lead">Spisujemy go razem na flipcharcie.</p>
   <div class="body" style="margin-top:32px">
@@ -522,17 +522,20 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 4 — ZAWÓD Z KOSZMARU (runda, bez limitu czasu) -->
+<!-- 4 — ZAWÓD Z KOSZMARU (w parach, potem partnerzy przedstawiają się nawzajem na forum) -->
 <section class="slide m1" data-index="4">
-  <div class="head"><span class="pill"><b>I</b>Zawód z koszmaru</span><span class="slot">00:00–00:25</span></div>
-  <h2>Zawód z koszmaru</h2>
-  <p class="lead">Po kolei. Zawsze możesz powiedzieć „pas”.</p>
+  <div class="head"><span class="pill"><b>I</b>Zawód z&nbsp;koszmaru</span></div>
+  <h2>Zawód z&nbsp;koszmaru</h2>
   <div class="body" style="margin-top:34px">
     <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 700px;gap:56px;align-items:center">
+      <div class="lab-part">
       <ol class="steps">
-        <li><div><h3>Czego nie robił(a)byś za nic?</h3></div></li>
-        <li><div><h3>Dlaczego?</h3><p>Jedno zdanie wystarczy.</p></div></li>
+        <li><div><h3>Powiedz osobie z&nbsp;pary, czego nie robił(a)byś za nic i&nbsp;dlaczego</h3><p>1 minuta na osobę.</p></div></li>
+        <li><div><h3>Zamiana</h3></div></li>
+        <li><div><h3>Na forum mówicie o&nbsp;sobie nawzajem</h3></div></li>
       </ol>
+      <div class="timer compact" data-timer="Nightmare" data-min="1" data-step="1" data-label="Zawód z koszmaru"></div>
+      </div>
       <div class="pic" style="height:400px"><img src="assets/antypraca_lew.jpg" alt="Pracownik zoo zamiata klatkę, obok siedzi zadowolony lew"></div>
     </div>
   </div>
@@ -540,7 +543,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 
 <!-- 5 — PLAN -->
 <section class="slide m1" data-index="5">
-  <div class="head"><span class="pill"><b>I</b>Plan spotkania</span><span class="slot">4 godziny</span></div>
+  <div class="head"><span class="pill"><b>I</b>Plan spotkania</span></div>
   <h2>Plan na dziś</h2>
   <div class="body">
     <div class="tl">
@@ -555,123 +558,138 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
     </div>
     <div class="tl-t"><span>start</span><span>2 godziny</span><span>4 godziny</span></div>
     <div class="tl-d">
-      <div class="m1"><span><h3>Start</h3><p>zasady i rozgrzewka</p></span></div>
-      <div class="m2"><span><h3>Szkoła a rynek</h3><p>trudności i dane</p></span></div>
-      <div class="m3"><span><h3>Diagnoza</h3><p>RIASEC i wartości</p></span></div>
+      <div class="m1"><span><h3>Start</h3><p>zasady i&nbsp;rozgrzewka</p></span></div>
+      <div class="m2"><span><h3>Zanim wybierzesz</h3><p>cztery rzeczy</p></span></div>
+      <div class="m3"><span><h3>Czego chcę</h3><p>zainteresowania i&nbsp;wartości</p></span></div>
       <div class="m4"><span><h3>Laboratorium</h3><p>jeden zawód pod lupą</p></span></div>
       <div class="m5"><span><h3>Co dalej</h3><p>72 h, 7 dni, 30 dni</p></span></div>
-      <div class="m6"><span><h3>Domknięcie</h3><p>pytania i ankieta</p></span></div>
+      <div class="m6"><span><h3>Domknięcie</h3><p>pytania i&nbsp;ankieta</p></span></div>
     </div>
   </div>
 </section>
 
 <!-- 6 — MAPA CZĘŚCI II -->
 <section class="slide m2 v4" data-index="6">
-  <div class="head"><span class="pill"><b>II</b>Szkoła a rynek</span><span class="evs"><span class="slot">00:25–00:50</span></span></div>
-  <h2>Cztery rzeczy, zanim wybierzesz</h2>
+  <div class="head"><span class="pill"><b>II</b>Zanim wybierzesz</span></div>
+  <h2>Pięć rzeczy, zanim wybierzesz</h2>
   <div class="body part" style="margin-top:28px">
-    <div class="row row-4" style="flex:1">
-      <div class="panel f-sky"><div class="part-no">1</div><h3>Nie wiesz?<br>To normalne</h3><p>Wiele osób w Twoim wieku też nie wie.</p></div>
-      <div class="panel f-sage"><div class="part-no">2</div><h3>Wybór,<br>nie wyrok</h3><p>Zmiana kosztuje czas i pieniądze.</p></div>
-      <div class="panel f-rose"><div class="part-no">3</div><h3>Nie wszystko przewidzisz</h3><p>Przypadek i AI zmieniają plany.</p></div>
-      <div class="panel f-butter"><div class="part-no">4</div><h3>Co Tobą kieruje?</h3><p>Co Cię ciekawi i czego chcesz od pracy?</p></div>
+    <div class="row row-5" style="flex:1">
+      <div class="panel f-sky"><div class="part-no">1</div><h3>Nie wiesz?<br>To normalne</h3><p>Wiele osób w&nbsp;Twoim wieku też nie wie.</p></div>
+      <div class="panel f-sage"><div class="part-no">2</div><h3>Wybór,<br>nie wyrok</h3><p>Zmiana pracy na początku to norma.</p></div>
+      <div class="panel f-peach"><div class="part-no">3</div><h3>Nauka<br>a&nbsp;praca</h3><p>Kierunek nie zawsze prowadzi do zawodu.</p></div>
+      <div class="panel f-rose"><div class="part-no">4</div><h3>Nie wszystko przewidzisz</h3><p>Przypadek i&nbsp;AI zmieniają plany.</p></div>
+      <div class="panel f-butter"><div class="part-no">5</div><h3>Co Tobą kieruje?</h3><p>Co Cię ciekawi i&nbsp;czego chcesz od pracy?</p></div>
     </div>
   </div>
 </section>
 
 <!-- 7 — 1. NIE WIESZ? TO NORMALNE -->
 <section class="slide m2 v4 plain" data-index="7">
-  <div class="head"><span class="pill"><b>II</b>1. Nie wiesz? To normalne</span><span class="evs"><span class="ev ev-dane">dane</span><span class="slot">00:25–00:50</span></span></div>
+  <div class="head"><span class="pill"><b>II</b>1. Nie wiesz? To normalne</span></div>
   <h2>Nie musisz dziś wiedzieć</h2>
   <div class="body" style="margin-top:28px">
-    <div class="row row-2" style="flex:1">
+    <div class="row row-3" style="flex:1">
       <div class="panel f-butter" style="display:flex;align-items:center"><p class="big-q">Czy wiesz, jaką pracę chcesz mieć, gdy będziesz mieć 30 lat?</p></div>
-      <div class="reveal-item panel f-lilac" style="display:flex;flex-direction:column;justify-content:center"><div class="fig">39%</div><div class="fig-l">piętnastolatków w krajach OECD nie umie wskazać zawodu, w którym spodziewa się pracować w&nbsp;wieku 30&nbsp;lat</div><p class="src">OECD 2025, dane PISA 2022</p></div>
+      <div class="reveal-item panel f-lilac" style="display:flex;flex-direction:column;justify-content:center"><div class="fig">39%</div><div class="fig-l">piętnastolatków w&nbsp;krajach OECD nie umie wskazać zawodu, w&nbsp;którym spodziewa się pracować w&nbsp;wieku 30&nbsp;lat</div><p class="src">OECD 2025, dane PISA 2022</p></div>
+      <div class="reveal-item panel f-rose" style="display:flex;flex-direction:column;justify-content:center"><div class="fig">24%</div><div class="fig-l">uczniów ostatnich klas szkół średnich w&nbsp;Polsce nie wie, w&nbsp;jakim zawodzie chce pracować. 21% nie wie, jaki kierunek studiów wybrać, a&nbsp;15%, co zrobi po szkole</div><p class="src">NASK 2024, N = 16&nbsp;890</p></div>
     </div>
-    <p class="reveal-item tr-q f-sage">To częste. Nie jesteś w tym sam(a).</p>
+    <p class="reveal-item tr-q f-sage">To częste. Nie jesteś w&nbsp;tym sam(a).</p>
   </div>
 </section>
 
 <!-- 8 — 2. WYBÓR, NIE WYROK -->
 <section class="slide m2 v4 plain" data-index="8">
-  <div class="head"><span class="pill"><b>II</b>2. Wybór, nie wyrok</span><span class="evs"><span class="ev ev-dane">dane</span><span class="slot">00:25–00:50</span></span></div>
+  <div class="head"><span class="pill"><b>II</b>2. Wybór, nie wyrok</span></div>
   <h2>Wybór, nie wyrok</h2>
   <div class="body" style="margin-top:28px">
     <div class="row row-3" style="flex:1">
-      <div class="reveal-item panel f-sage" style="display:flex;flex-direction:column"><div class="fig">46,4%</div><div class="fig-l">młodych pracuje w dużej zgodzie ze swoją dziedziną</div><p class="src">GUS 2025, 15–34 lata, s. 7</p></div>
-      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column"><div class="fig">co 8.</div><div class="fig-l">pracuje zupełnie poza swoją dziedziną (13,2%)</div><p class="src">GUS 2025, 15–34 lata, s. 7</p></div>
-      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column"><div class="fig">22,8%</div><div class="fig-l">pracujących młodych ze studiami ma pracę, która studiów nie wymaga</div><p class="src">Eurostat 2025, 20–34 lata</p></div>
+      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column;justify-content:center"><div class="fig">6</div><div class="fig-l">pracodawców przeciętnie w&nbsp;wieku <span class="nw">18–24&nbsp;lata.</span> To ponad 40% wszystkich prac w&nbsp;życiu zawodowym</div><p class="src">BLS 2025, USA, roczniki <span class="nw">1957–64</span></p></div>
+      <div class="reveal-item panel f-sky" style="display:flex;flex-direction:column;justify-content:center"><div class="fig">2</div><div class="fig-l">pracodawców w&nbsp;wieku <span class="nw">45–54&nbsp;lata,</span> choć to dłuższy okres: 10&nbsp;lat, a&nbsp;nie 7</div><p class="src">BLS 2025, USA, roczniki <span class="nw">1957–64</span></p></div>
+      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column;justify-content:center"><div class="fig">co 3.</div><div class="fig-l">pracująca osoba w&nbsp;wieku <span class="nw">15–24&nbsp;lata</span> w&nbsp;Polsce jest u&nbsp;obecnego pracodawcy krócej niż rok. W&nbsp;wieku <span class="nw">50–64&nbsp;lata:</span> 4%</div><p class="src">Eurostat 2025, Polska</p></div>
     </div>
-    <p class="reveal-item tr-q f-sky">Ważna decyzja, ale odwracalna. Wiele osób pracuje dziś gdzie indziej, niż planowało.</p>
+    <p class="reveal-item tr-q f-sage">Próbowanie na początku to norma, a&nbsp;nie porażka.</p>
   </div>
 </section>
 
-<!-- 9 — 2. KOSZT ZMIANY -->
+<!-- 9 — 3. NAUKA A PRACA -->
 <section class="slide m2 v4 plain" data-index="9">
-  <div class="head"><span class="pill"><b>II</b>2. Wybór, nie wyrok</span><span class="evs"><span class="ev ev-dane">dane</span><span class="ev ev-hip">szacunek</span><span class="slot">00:25–00:50</span></span></div>
-  <h2>Ale zmiana kosztuje</h2>
+  <div class="head"><span class="pill"><b>II</b>3. Nauka a praca</span></div>
+  <h2>Nauka a&nbsp;praca</h2>
+  <div class="body" style="margin-top:28px">
+    <div class="row row-3" style="flex:1">
+      <div class="reveal-item panel f-sage" style="display:flex;flex-direction:column"><div class="fig">46%</div><div class="fig-l">młodych, którzy już pracowali, mówi, że ich praca w&nbsp;dużym stopniu wiąże się z&nbsp;tym, czego się uczyli</div><p class="src">GUS 2025, <span class="nw">15–34&nbsp;lata,</span> s. 7</p></div>
+      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column"><div class="fig">co 8.</div><div class="fig-l">mówi, że jego praca w&nbsp;ogóle nie wiąże się z&nbsp;tym, czego się uczył(a) (13%)</div><p class="src">GUS 2025, <span class="nw">15–34&nbsp;lata,</span> s. 7</p></div>
+      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column"><div class="fig">23%</div><div class="fig-l">pracujących młodych ze studiami ma pracę, która studiów nie wymaga</div><p class="src">Eurostat 2025, <span class="nw">20–34&nbsp;lata</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 — 3. KOSZT ZMIANY KIERUNKU -->
+<section class="slide m2 v4 plain" data-index="10">
+  <div class="head"><span class="pill"><b>II</b>3. Nauka a praca</span></div>
+  <h2>Zmiana kierunku kosztuje</h2>
   <div class="body">
     <div class="row row-3" style="flex:1">
-      <div class="reveal-item panel f-sage" style="display:flex;flex-direction:column"><div class="fig">7,4%</div><div class="fig-l">młodych przerwało naukę (586 tys.), prawie 6 na 10 z nich na studiach</div><p class="src">GUS 2025, s. 4</p></div>
-      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column"><div class="fig">27,5%</div><div class="fig-l">przerwało przez sam program nauki: to najczęstszy powód</div><p class="src">GUS 2025, s. 5</p></div>
-      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column"><div class="fig">34 tys. zł</div><div class="fig-l">mniej więcej tyle kosztuje rok życia na studiach poza domem, bez czesnego</div><p class="src">10 miesięcy × ok. 3400 zł, Portfel Studenta 2025 (do sprawdzenia)</p></div>
+      <div class="reveal-item panel f-sage" style="display:flex;flex-direction:column"><div class="fig">co 5.</div><div class="fig-l">osoba, która zaczyna studia licencjackie lub inżynierskie, odpada już po pierwszym roku. Średnia w&nbsp;krajach OECD: co 8.</div><p class="src">OECD 2025, Polska</p></div>
+      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column"><div class="fig">28%</div><div class="fig-l">osób, które przerwały naukę, jako powód podaje sam program. To najczęstszy powód</div><p class="src">GUS 2025, s. 5</p></div>
+      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column"><div class="fig">34 tys. zł</div><div class="fig-l">mniej więcej tyle kosztuje rok życia na studiach poza domem, bez czesnego (na miejscu, bez wynajmu: ok.&nbsp;20&nbsp;tys.&nbsp;zł)</div><p class="src">10 miesięcy × ok. 3400 zł, w&nbsp;tym wynajem 1400 zł; symulacja WIB i&nbsp;ZBP, Portfel Studenta 2025</p></div>
     </div>
   </div>
 </section>
 
-<!-- 10 — 3. PRZYPADEK -->
-<section class="slide m2 v4 plain" data-index="10">
-  <div class="head"><span class="pill"><b>II</b>3. Nie wszystko przewidzisz</span><span class="evs"><span class="ev ev-dane">dane</span><span class="ev ev-exp">z mojego doświadczenia</span><span class="slot">00:25–00:50</span></span></div>
+<!-- 11 — 4. PRZYPADEK -->
+<section class="slide m2 v4 plain" data-index="11">
+  <div class="head"><span class="pill"><b>II</b>4. Nie wszystko przewidzisz</span></div>
   <h2>Przypadek też jest częścią drogi</h2>
   <div class="body">
     <div class="row row-3" style="flex:1">
-      <div class="reveal-item panel f-sage" style="display:flex;flex-direction:column"><div class="fig">62%</div><div class="fig-l">z 682 menedżerów przeżyło w karierze ważne zdarzenie losowe</div><p class="src">Legrand i in., 2023</p></div>
-      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column"><div class="fig">68%</div><div class="fig-l">studentów ostatniego roku wskazuje coś nieplanowanego w wyborze, np. wynik egzaminu</div><p class="src">Ulas-Kilic i in., 2020</p></div>
-      <div class="reveal-item panel f-lilac" style="display:flex;flex-direction:column"><div class="fig">Staż</div><div class="fig-l">pierwszy płatny dostałem z polecenia kolegi z Samorządu Studentów, z którym organizowałem Rajd</div></div>
+      <div class="reveal-item panel f-sage" style="display:flex;flex-direction:column"><div class="fig">62%</div><div class="fig-l">z&nbsp;682 badanych przeżyło w&nbsp;karierze ważne zdarzenie losowe</div><p class="src">Legrand i&nbsp;in., 2023, badanie menedżerów</p></div>
+      <div class="reveal-item panel f-butter" style="display:flex;flex-direction:column"><div class="fig">co 6.</div><div class="fig-l">osoba badana przeżyła przykre zdarzenie losowe, które pomogło jej w&nbsp;karierze</div><p class="src">Legrand i&nbsp;in., 2023, badanie menedżerów</p></div>
+      <div class="reveal-item panel f-lilac" style="display:flex;flex-direction:column"><div class="fig">Staż</div><div class="fig-l">pierwszy płatny dostałem z&nbsp;polecenia kolegi z&nbsp;Samorządu Studentów, z&nbsp;którym organizowałem Rajd</div></div>
     </div>
     <p class="reveal-item tr-q f-peach">Wiele dróg zaczyna się od przypadku.</p>
   </div>
 </section>
 
-<!-- 11 — 3. RYNEK SIĘ ZMIENIA -->
-<section class="slide m2 v4 plain" data-index="11">
-  <div class="head"><span class="pill"><b>II</b>3. Nie wszystko przewidzisz</span><span class="evs"><span class="ev ev-dane">dane</span><span class="slot">00:25–00:50</span></span></div>
+<!-- 12 — 4. RYNEK SIĘ ZMIENIA -->
+<section class="slide m2 v4 plain" data-index="12">
+  <div class="head"><span class="pill"><b>II</b>4. Nie wszystko przewidzisz</span></div>
   <h2>Nikt nie wie, jaki będzie rynek pracy za 5 lat</h2>
   <div class="body">
     <div class="row row-3" style="flex:1">
-      <div class="reveal-item panel f-sky" style="display:flex;flex-direction:column"><div class="fig">1 na 4</div><div class="fig-l">pracujących ma zawód narażony na AI. Większość tych prac się zmieni, a nie zniknie</div><p class="src">ILO 2025</p></div>
-      <div class="reveal-item panel f-rose" style="display:flex;flex-direction:column"><div class="fig">12,2%</div><div class="fig-l">bezrobocie wśród 15–24-latków w Polsce. Wśród dorosłych: 2,5%</div><p class="src">Eurostat 2025</p></div>
-      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column"><div class="fig">−19%</div><div class="fig-l">zatrudnienia 22–25-latków w zawodach narażonych na AI. U starszych tego nie ma</div><p class="src">Brynjolfsson i in., Stanford 2026, dane z USA</p></div>
+      <div class="reveal-item panel f-sky" style="display:flex;flex-direction:column"><div class="fig">1 na 4</div><div class="fig-l">pracujących ma zawód narażony na AI. Większość tych prac się zmieni, a&nbsp;nie zniknie</div><p class="src">ILO 2025</p></div>
+      <div class="reveal-item panel f-rose" style="display:flex;flex-direction:column"><div class="fig">12%</div><div class="fig-l">bezrobocie w&nbsp;wieku <span class="nw">15–24&nbsp;lata</span> w&nbsp;Polsce. Wśród dorosłych: 3%</div><p class="src">Eurostat 2025</p></div>
+      <div class="reveal-item panel f-peach" style="display:flex;flex-direction:column"><div class="fig">19%</div><div class="fig-l">mniej pracujących w&nbsp;wieku <span class="nw">22–25&nbsp;lat</span> w&nbsp;zawodach narażonych na AI. U&nbsp;starszych tego nie ma</div><p class="src">Brynjolfsson i&nbsp;in., Stanford 2026, dane z&nbsp;USA</p></div>
     </div>
-    <p class="reveal-item tr-q f-butter">Przypadku i rynku nie przewidzisz. Siebie możesz poznać lepiej.</p>
+    <p class="reveal-item tr-q f-butter">Przypadku i&nbsp;rynku nie przewidzisz. Siebie możesz poznać lepiej.</p>
   </div>
 </section>
 
-<!-- 12 — 4. PRZERYWNIK -->
-<section class="slide m2 v4" data-index="12">
-  <div class="head"><span class="pill"><b>II</b>4. Co Tobą kieruje?</span><span class="evs"><span class="slot">00:25–00:50</span></span></div>
+<!-- 13 — 5. PRZERYWNIK -->
+<section class="slide m2 v4" data-index="13">
+  <div class="head"><span class="pill"><b>II</b>5. Co Tobą kieruje?</span></div>
   <div class="breaker photo"><img src="assets/morfeusz.jpg" alt="Dwie otwarte dłonie: na jednej czerwona, na drugiej niebieska kapsułka"><h2>Czym się kierować?</h2></div>
 </section>
 
-<!-- 13 — 4. DLACZEGO WYBRAŁEM INFORMATYKĘ -->
-<section class="slide m2 v4 plain" data-index="13">
-  <div class="head"><span class="pill"><b>II</b>4. Co Tobą kieruje?</span><span class="evs"><span class="ev ev-exp">z mojego doświadczenia</span><span class="slot">00:25–00:50</span></span></div>
+<!-- 14 — 5. DLACZEGO WYBRAŁEM INFORMATYKĘ -->
+<section class="slide m2 v4 plain" data-index="14">
+  <div class="head"><span class="pill"><b>II</b>5. Co Tobą kieruje?</span></div>
   <h2 style="max-width:none">Dlaczego wybrałem informatykę?</h2>
   <div class="body motive" style="margin-top:24px">
     <div class="row row-3" style="flex:1;grid-template-rows:1fr 1fr">
-      <div class="reveal-item panel f-sky"><div><p class="say">„Idą tam najzdolniejsi”.</p><p class="note">Nie dostałem się.</p></div><p class="tag">ego</p></div>
-      <div class="reveal-item panel f-sage"><p class="say">„Rodzice opowiadali o studiach na AGH jak o czymś wyjątkowym”.</p><p class="tag">wpojony pomysł</p></div>
-      <div class="reveal-item panel f-lilac"><p class="say">„Nerdzi, którzy każdy problem rozwiążą przy komputerze. Neo z Matrixa”.</p><p class="tag">wyobrażenie o pracy</p></div>
-      <div class="reveal-item panel f-butter"><p class="say">„Po informatyce będzie kasa. Z gitary nikt się nie utrzyma”.</p><p class="tag">utarta ścieżka</p></div>
-      <div class="reveal-item panel f-peach"><div><p class="say">„Lubię fizykę, to wydział fizyki będzie dobry”.</p><p class="note">Bez zrozumienia, z czym ten wydział się wiąże.</p></div><p class="tag">ulubiony przedmiot</p></div>
-      <div class="reveal-item panel nest" data-nest="14"></div>
+      <div class="reveal-item panel f-sky"><p class="say">ego</p></div>
+      <div class="reveal-item panel f-sage"><p class="say">wpojony pomysł</p></div>
+      <div class="reveal-item panel f-lilac"><p class="say">wyobrażenie o&nbsp;pracy</p></div>
+      <div class="reveal-item panel f-butter"><p class="say">utarta ścieżka</p></div>
+      <div class="reveal-item panel f-peach"><p class="say">ulubiony przedmiot</p></div>
+      <div class="reveal-item panel nest" data-nest="15"></div>
     </div>
   </div>
 </section>
 
-<!-- 14 — 4. CO BY MI WTEDY POMOGŁO -->
-<section class="slide m2 v4 plain nested" data-index="14">
-  <div class="head"><span class="pill"><b>II</b>4. Co Tobą kieruje?</span><span class="evs"><span class="ev ev-exp">z mojego doświadczenia</span><span class="slot">00:25–00:50</span></span></div>
+<!-- 15 — 5. CO BY MI WTEDY POMOGŁO -->
+<section class="slide m2 v4 plain nested" data-index="15">
+  <div class="head"><span class="pill"><b>II</b>5. Co Tobą kieruje?</span></div>
   <h2>Co by mi wtedy pomogło</h2>
   <div class="body" style="margin-top:28px">
     <div class="panel f-sky" style="flex:1;display:flex;align-items:center"><p class="quote-big">„Jak będzie wyglądał mój dzień w&nbsp;pracy i&nbsp;jak będę się po nim czuł?<br>Z&nbsp;czego będę zadowolony po powrocie do domu?”</p></div>
@@ -679,9 +697,9 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 15 — 4. CO TOBĄ KIERUJE: slajd 16 leży w tym samym miejscu i podmienia tekst -->
-<section class="slide m2 v4" data-index="15">
-  <div class="head morph"><span class="pill"><b>II</b>4. Co Tobą kieruje?</span><span class="evs"><span class="slot">00:25–00:50</span></span></div>
+<!-- 16 — 5. CO TOBĄ KIERUJE: slajd 17 leży w tym samym miejscu i podmienia tekst -->
+<section class="slide m2 v4" data-index="16">
+  <div class="head morph"><span class="pill"><b>II</b>5. Co Tobą kieruje?</span></div>
   <h2>Co Tobą kieruje?</h2>
   <p class="lead" style="visibility:hidden" aria-hidden="true">Upraszczamy do dwóch wymiarów</p>
   <div class="body" style="margin-top:28px">
@@ -692,9 +710,9 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 16 — DWA WYMIARY: podmiana tekstu na slajdzie 15, bez przelotu kamery -->
-<section class="slide m3 v4 twin" data-index="16">
-  <div class="head morph"><span class="pill"><b>III</b>Diagnoza</span><span class="slot">00:50–01:40</span></div>
+<!-- 17 — DWA WYMIARY: podmiana tekstu na slajdzie 16, bez przelotu kamery -->
+<section class="slide m3 v4 twin" data-index="17">
+  <div class="head morph"><span class="pill"><b>III</b>Czego chcę</span></div>
   <h2>Co Tobą kieruje?</h2>
   <p class="lead morph">Upraszczamy do dwóch wymiarów</p>
   <div class="body" style="margin-top:28px">
@@ -705,35 +723,35 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 17 — ĆWICZENIE RIASEC -->
-<section class="slide m3" data-index="17">
-  <div class="head"><span class="pill"><b>III</b>Ćwiczenie: RIASEC</span><span class="slot">00:50–01:15</span></div>
-  <h2>RIASEC w ciemno</h2>
+<!-- 18 — ĆWICZENIE RIASEC -->
+<section class="slide m3" data-index="18">
+  <div class="head"><span class="pill"><b>III</b>Ćwiczenie: RIASEC</span></div>
+  <h2>Zainteresowania<br>w&nbsp;ciemno</h2>
   <p class="lead">60 czynności. Oceniasz pierwszy odruch: 0 za karę, 2 obojętne, 4 czysta frajda.</p>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <ol class="steps">
-        <li><div><h3>1–30 przy osi <small>12 min</small></h3><p>Wpisz ocenę, na „Krok!” stań na osi.</p></div></li>
-        <li><div><h3>31–60 przy stolikach <small>8 min</small></h3><p>Druga połowa arkusza.</p></div></li>
-        <li><div><h3>Sumy w kolumnach <small>5 min</small></h3><p>Potem odsłonimy, co znaczą.</p></div></li>
+        <li><div><h3><span class="nw">1–30</span> przy osi <small>12 min</small></h3><p>Wpisz ocenę, na „Krok!” stań na osi.</p></div></li>
+        <li><div><h3><span class="nw">31–60</span> na siedząco <small>8 min</small></h3><p>Druga połowa arkusza.</p></div></li>
+        <li><div><h3>Sumy w&nbsp;kolumnach <small>5 min</small></h3><p>Potem odsłonimy, co znaczą.</p></div></li>
       </ol>
       <div class="timer" data-timer="Riasec" data-min="25" data-step="1" data-label="RIASEC"></div>
     </div>
   </div>
 </section>
 
-<!-- 18 — KOD HOLLANDA -->
-<section class="slide m3" data-index="18">
-  <div class="head"><span class="pill"><b>III</b>Wyniki RIASEC</span><span class="slot">00:50–01:40</span></div>
+<!-- 19 — KOD HOLLANDA -->
+<section class="slide m3" data-index="19">
+  <div class="head"><span class="pill"><b>III</b>Wyniki RIASEC</span></div>
   <h2>Twój kod to trzy najwyższe kolumny</h2>
   <div class="body" style="margin-top:32px">
     <div class="letters">
-      <div class="l-r"><b>R</b><h3>Realistyczny</h3><p>sprzęt, technika, rzemiosło</p></div>
+      <div class="l-r"><b>R</b><h3>Praktyczny</h3><p>sprzęt, technika, rzemiosło</p></div>
       <div class="l-i"><b>I</b><h3>Badawczy</h3><p>analiza, nauka, logika</p></div>
       <div class="l-a"><b>A</b><h3>Artystyczny</h3><p>tworzenie, forma, swoboda</p></div>
       <div class="l-s"><b>S</b><h3>Społeczny</h3><p>pomaganie, uczenie</p></div>
       <div class="l-e"><b>E</b><h3>Przedsiębiorczy</h3><p>wpływ, sprzedaż, ryzyko</p></div>
-      <div class="l-c"><b>C</b><h3>Konwencjonalny</h3><p>porządek, liczby, procedury</p></div>
+      <div class="l-c"><b>C</b><h3>Porządkujący</h3><p>dane, liczby, procedury</p></div>
     </div>
     <div class="codes">
       <dl>
@@ -744,22 +762,22 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
       </dl>
       <div class="links">
         <a href="https://www.onetonline.org/explore/interests/" target="_blank" rel="noopener">Zawody według kodu<span>onetonline.org</span></a>
-        <a href="https://www.mynextmove.org/explore/ip" target="_blank" rel="noopener">Profil zainteresowań<span>mynextmove.org</span></a>
+        <a href="https://gebarowski.net/tools/" target="_blank" rel="noopener">Test zainteresowań po polsku<span>gebarowski.net/tools</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 19 — ĆWICZENIE: WARTOŚCI W PRACY -->
-<section class="slide m3" data-index="19">
-  <div class="head"><span class="pill"><b>III</b>Ćwiczenie: wartości w pracy</span><span class="slot">01:15–01:40</span></div>
+<!-- 20 — ĆWICZENIE: WARTOŚCI W PRACY -->
+<section class="slide m3" data-index="20">
+  <div class="head"><span class="pill"><b>III</b>Ćwiczenie: wartości w&nbsp;pracy</span></div>
   <h2>Twoje warunki pracy</h2>
-  <p class="lead">20 zdań. Szukasz tego, bez czego nie wytrzymasz w pracy.</p>
+  <p class="lead">20 zdań. Szukasz tego, bez czego nie wytrzymasz w&nbsp;pracy.</p>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <div class="key-stack">
       <ol class="steps">
-        <li><div><h3>Wpisz numery do tabeli <small>8 min</small></h3><p>Po 4 w kolumnie, w ciszy. Możesz skreślać.</p></div></li>
+        <li><div><h3>Wpisz numery do tabeli <small>8 min</small></h3><p>Po 4 w&nbsp;kolumnie, w&nbsp;ciszy. Możesz skreślać.</p></div></li>
         <li><div><h3>Dwie najważniejsze wartości <small>7 min</small></h3><p>Policz wynik według klucza.</p></div></li>
         <li><div><h3>Trzy warunki nie do negocjacji <small>5 min</small></h3><p>Zabierasz je do laboratorium.</p></div></li>
       </ol>
@@ -782,46 +800,46 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 20 — PRACA × WARTOŚCI -->
-<section class="slide m3" data-index="20">
-  <div class="head"><span class="pill"><b>III</b>Synteza</span><span class="slot">00:50–01:40</span></div>
+<!-- 21 — PRACA × WARTOŚCI -->
+<section class="slide m3" data-index="21">
+  <div class="head"><span class="pill"><b>III</b>Synteza</span></div>
   <h2>Ta sama praca, inne życie</h2>
   <div class="body">
     <div class="row row-2" style="flex:1">
       <div class="panel" style="display:flex;flex-direction:column;gap:20px">
-        <div style="display:flex;align-items:baseline;gap:20px"><span class="fig" style="font-size:80px">I-C</span><span class="small">badawczy i konwencjonalny</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px"><span class="fig" style="font-size:80px">I-C</span><span class="small">badawczy i&nbsp;porządkujący</span></div>
         <div class="panel tint" style="padding:22px 28px;border-radius:var(--r-l)"><p><strong>+ niezależność:</strong> zdalny analityk danych</p></div>
-        <div class="panel" style="padding:22px 28px;border-radius:var(--r-l);background:var(--sky)"><p><strong>+ stabilność:</strong> analityk w urzędzie statystycznym</p></div>
+        <div class="panel" style="padding:22px 28px;border-radius:var(--r-l);background:var(--sky)"><p><strong>+ stabilność:</strong> analityk w&nbsp;urzędzie statystycznym</p></div>
       </div>
       <div class="panel" style="display:flex;flex-direction:column;gap:20px">
-        <div style="display:flex;align-items:baseline;gap:20px"><span class="fig" style="font-size:80px">S-E</span><span class="small">społeczny i przedsiębiorczy</span></div>
+        <div style="display:flex;align-items:baseline;gap:20px"><span class="fig" style="font-size:80px">S-E</span><span class="small">społeczny i&nbsp;przedsiębiorczy</span></div>
         <div class="panel" style="padding:22px 28px;border-radius:var(--r-l);background:var(--butter)"><p><strong>+ uznanie:</strong> właściciel agencji marketingowej</p></div>
-        <div class="panel" style="padding:22px 28px;border-radius:var(--r-l);background:var(--rose)"><p><strong>+ relacje:</strong> koordynator projektów w fundacji</p></div>
+        <div class="panel" style="padding:22px 28px;border-radius:var(--r-l);background:var(--rose)"><p><strong>+ relacje:</strong> koordynator projektów w&nbsp;fundacji</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 21 — PRZERWA GŁÓWNA -->
-<section class="slide brk" data-index="21">
-  <div class="head"><span class="pill"><b>20 min</b>Przerwa</span><span class="slot">01:40–02:00</span></div>
+<!-- 22 — PRZERWA GŁÓWNA -->
+<section class="slide brk" data-index="22">
+  <div class="head"><span class="pill"><b>20 min</b>Przerwa</span></div>
   <div class="brk-grid">
     <div class="timer" data-timer="Break" data-min="20" data-step="1" data-label="Przerwa"></div>
     <div class="brk-side"><h2>Przerwa na jedzenie</h2><p>Woda, coś ciepłego, świeże powietrze. Potem laboratorium.</p></div>
   </div>
 </section>
 
-<!-- 22 — LABORATORIUM, CZĘŚĆ 1 -->
-<section class="slide m4" data-index="22">
-  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 1 z 5</span><span class="slot">02:00–02:04</span></div>
+<!-- 23 — LABORATORIUM, CZĘŚĆ 1 -->
+<section class="slide m4" data-index="23">
+  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 1 z&nbsp;5</span></div>
   <h2>Jeden zawód pod lupą</h2>
   <p class="lead">Wybierasz roboczo, żeby przećwiczyć metodę. To nie decyzja na całe życie.</p>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <div class="lab-part">
       <ol class="steps">
-        <li><div><h3>Wybierz jeden zawód</h3><p>Własny pomysł albo z katalogu hipotez.</p></div></li>
-        <li><div><h3>Wpisz go na górze arkusza</h3><p>Dopisz kod RIASEC i dwie najważniejsze wartości.</p></div></li>
+        <li><div><h3>Wybierz jeden zawód</h3><p>Taki, który chcesz przeanalizować, nawet jeśli nie masz pewności.</p></div></li>
+        <li><div><h3>Wpisz go na górze arkusza</h3><p>Dopisz kod RIASEC i&nbsp;dwie najważniejsze wartości.</p></div></li>
       </ol>
       <p class="next-up">Dalej: <strong>Bilans</strong></p>
       </div>
@@ -830,18 +848,18 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 23 — LABORATORIUM, CZĘŚĆ 2 -->
-<section class="slide m4" data-index="23">
-  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 2 z 5</span><span class="slot">02:04–02:11</span></div>
+<!-- 24 — LABORATORIUM, CZĘŚĆ 2 -->
+<section class="slide m4" data-index="24">
+  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 2 z&nbsp;5</span></div>
   <h2>Bilans</h2>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <div class="lab-part">
       <ol class="steps">
-        <li><div><h3>Zarobki na rękę</h3><p>Na start i po 5 latach.</p></div></li>
+        <li><div><h3>Zarobki na rękę</h3><p>Na start i&nbsp;po 5 latach.</p></div></li>
         <li><div><h3>Czas pracy</h3><p>Stałe godziny, zmiany, zdalnie?</p></div></li>
-        <li><div><h3>Zmęczenie od 1 do 5</h3><p>Fizyczne i psychiczne.</p></div></li>
-        <li><div><h3>Energia po pracy</h3><p>Co Ci zostaje o 17:00?</p></div></li>
+        <li><div><h3>Zmęczenie od 1 do 5</h3><p>Fizyczne i&nbsp;psychiczne.</p></div></li>
+        <li><div><h3>Energia wieczorem od 1 do 5</h3><p>Ile zostaje Ci na swoje sprawy?</p></div></li>
       </ol>
       <p class="next-up">Dalej: <strong>Ciemna strona</strong></p>
       </div>
@@ -850,56 +868,56 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 24 — LABORATORIUM, CZĘŚĆ 3 -->
-<section class="slide m4" data-index="24">
-  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 3 z 5</span><span class="slot">02:11–02:18</span></div>
+<!-- 25 — LABORATORIUM, CZĘŚĆ 3 -->
+<section class="slide m4" data-index="25">
+  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 3 z&nbsp;5</span></div>
   <h2>Ciemna strona</h2>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <div class="lab-part">
       <ol class="steps">
-        <li><div><h3>Najgorszy wtorek o 14:00</h3><p>Co jest żmudne, nudne albo irytujące?</p></div></li>
+        <li><div><h3>Najgorszy wtorek o&nbsp;14:00</h3><p>Co jest żmudne, nudne albo irytujące?</p></div></li>
         <li><div><h3>Czego boisz się najbardziej?</h3><p>Jedna konkretna rzecz.</p></div></li>
-        <li><div><h3>Zderzenie z profilem</h3><p>Co kłóci się z Twoim kodem i wartościami?</p></div></li>
+        <li><div><h3>Zderzenie z&nbsp;profilem</h3><p>Co kłóci się z&nbsp;Twoim kodem i&nbsp;wartościami?</p></div></li>
       </ol>
-      <p class="next-up">Dalej: <strong>Otoczenie i plan B</strong></p>
+      <p class="next-up">Dalej: <strong>Otoczenie i&nbsp;plan B</strong></p>
       </div>
       <div class="timer" data-timer="LabDark" data-min="7" data-step="1" data-label="Ciemna strona"></div>
     </div>
   </div>
 </section>
 
-<!-- 25 — LABORATORIUM, CZĘŚĆ 4 -->
-<section class="slide m4" data-index="25">
-  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 4 z 5</span><span class="slot">02:18–02:25</span></div>
-  <h2>Otoczenie i plan B</h2>
+<!-- 26 — LABORATORIUM, CZĘŚĆ 4 -->
+<section class="slide m4" data-index="26">
+  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 4 z&nbsp;5</span></div>
+  <h2>Otoczenie i&nbsp;plan B</h2>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <div class="lab-part">
       <ol class="steps">
         <li><div><h3>Czyj to scenariusz?</h3><p>Twój, pół na pół czy cudza presja?</p></div></li>
         <li><div><h3>Próg wejścia</h3><p>Czego wymaga wejście do tego zawodu?</p></div></li>
-        <li><div><h3>Plan B</h3><p>Rezygnujesz po roku. Z czym zostajesz?</p></div></li>
+        <li><div><h3>Plan B</h3><p>Rezygnujesz po roku. Z&nbsp;czym zostajesz?</p></div></li>
       </ol>
-      <p class="next-up">Dalej: <strong>Wymiana w parach</strong></p>
+      <p class="next-up">Dalej: <strong>Wymiana w&nbsp;parach</strong></p>
       </div>
       <div class="timer" data-timer="LabPlanB" data-min="7" data-step="1" data-label="Otoczenie i plan B"></div>
     </div>
   </div>
 </section>
 
-<!-- 26 — LABORATORIUM, CZĘŚĆ 5 -->
-<section class="slide m4" data-index="26">
-  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 5 z 5</span><span class="slot">02:25–02:33</span></div>
-  <h2>Wymiana w parach</h2>
-  <p class="lead">Po 4 minuty na osobę.</p>
+<!-- 27 — LABORATORIUM, CZĘŚĆ 5 -->
+<section class="slide m4" data-index="27">
+  <div class="head"><span class="pill"><b>IV</b>Laboratorium: część 5 z&nbsp;5</span></div>
+  <h2>Wymiana w&nbsp;parach</h2>
+  <p class="lead">Pytaj otwarcie, np. „Co może Cię tu zniechęcić po roku?”, „Skąd wiesz, że…?”</p>
   <div class="body" style="margin-top:34px">
     <div class="ex">
       <div class="lab-part">
       <ol class="steps">
-        <li><div><h3>Opowiedz o swoim zawodzie</h3><p>Partner słucha i nie przerywa.</p></div></li>
-        <li><div><h3>Partner zadaje jedno trudne pytanie</h3><p>Takie, które sprawdza, czy to się trzyma.</p></div></li>
-        <li><div><h3>Zapisz zawód na karteczce</h3><p>Przyda się przy matrycy.</p></div></li>
+        <li><div><h3>A&nbsp;opowiada, B pyta <small>3,5 min</small></h3><p>2 min bez przerywania, potem pytania B.</p></div></li>
+        <li><div><h3>Zamiana ról <small>3,5 min</small></h3><p>Teraz opowiada B, a&nbsp;pyta A.</p></div></li>
+        <li><div><h3>Każde zapisuje swój zawód <small>1 min</small></h3><p>Na karteczce, przyda się przy matrycy.</p></div></li>
       </ol>
       <p class="next-up">Dalej: <strong>Matryca, razem przy flipcharcie</strong></p>
       </div>
@@ -908,29 +926,29 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 27 — MATRYCA -->
-<section class="slide m4" data-index="27">
-  <div class="head"><span class="pill"><b>IV</b>Matryca</span><span class="slot">02:33–02:50</span></div>
+<!-- 28 — MATRYCA -->
+<section class="slide m4" data-index="28">
+  <div class="head"><span class="pill"><b>IV</b>Matryca</span></div>
   <h2 style="font-size:56px">Gdzie ląduje Twój zawód?</h2>
   <div class="body" style="margin-top:28px">
     <div class="mx-wrap">
       <div class="mx">
-        <div class="mx-y"><span>Spokój i życie po pracy</span></div>
-        <div class="mx-q">
-          <div class="q q-haven"><h3>Bezpieczna przystań</h3><p>Stabilnie, spokojnie, umiarkowanie.</p><div class="ax">dużo spokoju, niższy zwrot</div></div>
-          <div class="q q-lev"><h3>Dźwignia</h3><p>Dobre zarobki i samodzielność.</p><div class="ax">dużo spokoju, wysoki zwrot</div></div>
-          <div class="q q-veg"><h3>Wegetacja</h3><p>Mało pieniędzy, dużo stresu.</p><div class="ax">mało spokoju, niski zwrot</div></div>
-          <div class="q q-cage"><h3>Złota klatka</h3><p>Duże pieniądze, brak życia po pracy.</p><div class="ax">mało spokoju, wysoki zwrot</div></div>
+        <div class="mx-y"><span>Odpowiedzialność</span></div>
+        <div class="mx-field">
+          <span class="pole top">odpowiadam za ludzi, pieniądze, decyzje</span>
+          <span class="pole bottom">wykonuję zadania</span>
+          <span class="pole left">każdy dzień podobny</span>
+          <span class="pole right">dużo zmian i&nbsp;niespodzianek</span>
         </div>
-        <div class="mx-x">Autonomia i zwrot finansowy</div>
+        <div class="mx-x">Przewidywalność</div>
       </div>
       <div class="mx-side">
         <div class="panel tint">
           <h3>Przyklejacie obie karteczki</h3>
           <ol>
-            <li>Każdy zawód z pary trafia do swojej ćwiartki.</li>
+            <li>Każdy zawód z&nbsp;pary ustawiacie na obu osiach.</li>
             <li>Przy każdej karteczce powiedz, dlaczego tam.</li>
-            <li>Mówi rzecznik albo każde z Was o partnerze.</li>
+            <li>Mówi rzecznik albo każde z&nbsp;Was o&nbsp;partnerze.</li>
           </ol>
           <p class="say">„Ten zawód ląduje tutaj, bo…”</p>
         </div>
@@ -939,71 +957,64 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   </div>
 </section>
 
-<!-- 28 — PRZERWA TECHNICZNA -->
-<section class="slide brk" data-index="28">
-  <div class="head"><span class="pill"><b>10 min</b>Przerwa opcjonalna</span><span class="slot">02:50–03:00</span></div>
+<!-- 29 — PRZERWA TECHNICZNA -->
+<section class="slide brk" data-index="29">
+  <div class="head"><span class="pill"><b>10 min</b>Przerwa opcjonalna</span></div>
   <div class="brk-grid">
     <div class="timer" data-timer="TechBreak" data-min="10" data-step="1" data-label="Przerwa"></div>
     <div class="brk-side"><h2>Krótka przerwa?</h2><p>Decyduje sala: woda albo od razu ostatni blok.</p></div>
   </div>
 </section>
 
-<!-- 29 — KASKADA -->
-<section class="slide m5" data-index="29" id="slideCascade">
-  <div class="head"><span class="pill"><b>V</b>Co dalej</span><span class="slot">03:00–03:35</span></div>
+<!-- 30 — KASKADA -->
+<section class="slide m5" data-index="30" id="slideCascade">
+  <div class="head"><span class="pill"><b>V</b>Co dalej</span></div>
   <h2>Co zrobisz po warsztacie?</h2>
   <div class="body" style="margin-top:34px">
     <div class="cascade">
       <div class="reveal-item step-1" id="revealItem1">
         <div class="hz">72<small>h</small></div>
         <h3>Jeden krok, 15 minut</h3>
-        <p>„Jaki darmowy krok zrobisz w 3 dni, żeby sprawdzić dzisiejsze wnioski?”</p>
-        <p class="ex-s">Napisać do kogoś z branży, przeczytać sylabus, przejrzeć 3 ogłoszenia.</p>
+        <p>„Jaki darmowy krok zrobisz w&nbsp;3 dni, żeby sprawdzić dzisiejsze wnioski?”</p>
+        <p class="ex-s">Napisać do kogoś z&nbsp;branży, przeczytać sylabus, przejrzeć 3 ogłoszenia.</p>
       </div>
       <div class="reveal-item step-2" id="revealItem2">
         <div class="hz">7<small>dni</small></div>
         <h3>Jedna rzecz na ulgę</h3>
-        <p>„Co w tym tygodniu da Ci największą ulgę w temacie przyszłości?”</p>
+        <p>„Co w&nbsp;tym tygodniu da Ci największą ulgę w&nbsp;temacie przyszłości?”</p>
       </div>
       <div class="reveal-item step-3" id="revealItem3">
         <div class="hz">30<small>dni</small></div>
         <h3>Sprawdzone albo skreślone</h3>
-        <p>„Co za miesiąc chcesz mieć sprawdzone, a co skreślone?”</p>
+        <p>„Co za miesiąc chcesz mieć sprawdzone, a&nbsp;co skreślone?”</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 30 — KARTECZKI + TEZA -->
-<section class="slide m6" data-index="30">
-  <div class="head"><span class="pill"><b>VI</b>Domknięcie</span><span class="slot">03:35–04:00</span></div>
+<!-- 31 — KARTECZKI + TEZA -->
+<section class="slide m6 v4 plain" data-index="31">
+  <div class="head"><span class="pill"><b>VI</b>Domknięcie</span></div>
   <h2>Wracamy do karteczek</h2>
-  <div class="body">
-    <div style="flex:1;display:grid;grid-template-columns:520px 1fr;gap:28px">
-      <div class="panel" style="background:var(--butter)">
-        <h3>Sprawdzamy razem</h3>
-        <ul class="dots" style="margin-top:26px;--mod-d:var(--ink)">
-          <li><p>Czy ten temat jest już jasny?</p></li>
-          <li><p>Co potrzebuje jeszcze minuty?</p></li>
-        </ul>
-      </div>
-      <div class="panel tint" style="display:flex;flex-direction:column;justify-content:center">
-        <p class="thesis">Nie musisz dziś wiedzieć. Wiesz już, jak to sprawdzić.</p>
-      </div>
+  <div class="body" style="margin-top:28px">
+    <div class="row row-2" style="flex:1">
+      <div class="panel f-butter" style="display:flex;align-items:center"><p class="big-q">Który temat jest już jasny?</p></div>
+      <div class="panel f-sky" style="display:flex;align-items:center"><p class="big-q">Co potrzebuje jeszcze minuty?</p></div>
     </div>
+    <p class="reveal-item tr-q f-rose">Nie musisz dziś wiedzieć. Wiesz już, jak to sprawdzić.</p>
   </div>
 </section>
 
-<!-- 31 — DZIĘKUJĘ + ANKIETA -->
-<section class="slide m6" data-index="31">
-  <div class="head"><span class="pill"><b>VI</b>Ankieta</span><span class="slot">03:35–04:00</span></div>
+<!-- 32 — DZIĘKUJĘ + ANKIETA -->
+<section class="slide m6" data-index="32">
+  <div class="head"><span class="pill"><b>VI</b>Ankieta</span></div>
   <h2 style="font-size:96px">Dziękuję!</h2>
-  <p class="lead">Szczera opinia pomoże poprawić warsztat dla kolejnych grup.</p>
+  <p class="lead" style="max-width:none">Szczera opinia pomoże poprawić warsztat dla kolejnych grup.</p>
   <div class="body">
     <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 340px;gap:28px;align-items:stretch">
-      <div class="panel tint"><h3>Na kartce</h3><p class="muted">Leży na stoliku. Około 3 minut.</p></div>
-      <div class="panel"><h3>W telefonie</h3><p class="muted">Zeskanuj kod. Ankieta jest anonimowa.</p></div>
-      <div class="panel" style="padding:20px;display:grid;place-items:center"><div class="qr" id="qrBox"><div class="empty">Kod QR: zapisz obrazek jako<br><strong>assets/qr_ankieta.png</strong></div></div></div>
+      <div class="panel tint"><h3>Na kartce</h3><p class="muted">Rozdam ją na koniec. Około 5 minut.</p></div>
+      <div class="panel"><h3>W&nbsp;telefonie</h3><p class="muted">Zeskanuj kod. Ankieta jest anonimowa.</p></div>
+      <div class="panel" style="padding:20px;display:grid;place-items:center"><div class="qr"><img src="assets/qr_ankieta.png" alt="Kod QR do ankiety"></div></div>
     </div>
   </div>
 </section>
@@ -1040,9 +1051,10 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
     <div><div class="hud-clock" id="hudLiveClock">--:--:--</div><small>godzina</small></div>
     <div class="hud-now"><div id="hudNow">Laboratorium Twojej przyszłości</div><div class="nx" id="hudNext"></div></div>
     <div class="hud-time">
+      Ten slajd <strong id="hudSlideTime">0:00</strong><br>
       Upłynęło <strong id="hudElapsedWorkshop">00:00:00</strong><br>
       Zostało <strong id="hudRemainingWorkshop">240 min</strong><br>
-      <span class="hud-pacing-tag" id="hudPacingTag">W TEMPIE</span>
+      <span class="hud-pacing-tag" id="hudPacingTag">W&nbsp;TEMPIE</span>
     </div>
     <div class="hud-actions">
       <button class="btn-hud primary" id="btnMasterTimer">Start warsztatu</button>
@@ -1058,40 +1070,41 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   // ----- 1. Plan czasowy slajdów (kokpit T); targetMin = minuta końca slajdu -----
   const slideMetadata = [
     { title: "Otwarcie", time: "Start", targetMin: 0 },
-    { title: "Runda: przedstawmy się", time: "5 min", targetMin: 5 },
-    { title: "Karteczki i czytanie", time: "6 min", targetMin: 11 },
-    { title: "Kontrakt na flipcharcie", time: "5 min", targetMin: 16 },
-    { title: "Runda: zawód z koszmaru", time: "8 min", targetMin: 24 },
-    { title: "Plan spotkania", time: "1 min", targetMin: 25 },
-    { title: "Cztery rzeczy, zanim wybierzesz", time: "2 min", targetMin: 27 },
-    { title: "Nie musisz dziś wiedzieć", time: "2 min", targetMin: 29 },
-    { title: "Wybór, nie wyrok", time: "2 min", targetMin: 31 },
-    { title: "Ale zmiana kosztuje", time: "2 min", targetMin: 33 },
+    { title: "Runda: przedstawmy się", time: "7 min", targetMin: 7 },
+    { title: "Karteczki i czytanie", time: "6 min", targetMin: 13 },
+    { title: "Kontrakt na flipcharcie", time: "5 min", targetMin: 18 },
+    { title: "Runda: zawód z koszmaru", time: "8 min", targetMin: 26 },
+    { title: "Plan spotkania", time: "1 min", targetMin: 27 },
+    { title: "Pięć rzeczy, zanim wybierzesz", time: "1 min", targetMin: 28 },
+    { title: "Nie musisz dziś wiedzieć", time: "2 min", targetMin: 30 },
+    { title: "Wybór, nie wyrok", time: "1 min", targetMin: 31 },
+    { title: "Nauka a praca", time: "1 min", targetMin: 32 },
+    { title: "Zmiana kierunku kosztuje", time: "1 min", targetMin: 33 },
     { title: "Przypadek też jest częścią drogi", time: "2 min", targetMin: 35 },
-    { title: "Rynek się zmienia", time: "3 min", targetMin: 38 },
-    { title: "Czym się kierować?", time: "1 min", targetMin: 39 },
-    { title: "Dlaczego wybrałem informatykę?", time: "3 min", targetMin: 42 },
-    { title: "Co by mi wtedy pomogło", time: "2 min", targetMin: 44 },
-    { title: "Co Tobą kieruje?", time: "2 min", targetMin: 46 },
-    { title: "Dwa wymiary dopasowania", time: "5 min", targetMin: 55 },
-    { title: "Ćwiczenie RIASEC", time: "25 min", targetMin: 80 },
-    { title: "Kod Hollanda", time: "5 min", targetMin: 85 },
-    { title: "Ćwiczenie: wartości w pracy (klucz: klawisz K)", time: "15 min", targetMin: 100 },
-    { title: "Praca × wartości", time: "5 min", targetMin: 105 },
-    { title: "Przerwa główna", time: "20 min", targetMin: 125 },
-    { title: "Lab: wybór zawodu", time: "4 min", targetMin: 129 },
-    { title: "Lab: bilans", time: "7 min", targetMin: 136 },
-    { title: "Lab: ciemna strona", time: "7 min", targetMin: 143 },
-    { title: "Lab: otoczenie i plan B", time: "7 min", targetMin: 150 },
-    { title: "Lab: wymiana w parach", time: "8 min", targetMin: 158 },
-    { title: "Matryca: karteczki par", time: "17 min, bez timera", targetMin: 175 },
-    { title: "Przerwa techniczna", time: "10 min", targetMin: 185 },
-    { title: "Kaskada 72 h / 7 dni / 30 dni", time: "30 min", targetMin: 215 },
-    { title: "Karteczki i teza", time: "15 min", targetMin: 230 },
-    { title: "Ankieta i podziękowanie", time: "10 min", targetMin: 240 }
+    { title: "Rynek się zmienia", time: "2 min", targetMin: 37 },
+    { title: "Czym się kierować?", time: "1 min", targetMin: 38 },
+    { title: "Dlaczego wybrałem informatykę?", time: "3 min", targetMin: 41 },
+    { title: "Co by mi wtedy pomogło", time: "1 min", targetMin: 42 },
+    { title: "Co Tobą kieruje?", time: "1 min", targetMin: 43 },
+    { title: "Dwa wymiary dopasowania", time: "5 min", targetMin: 48 },
+    { title: "Ćwiczenie RIASEC", time: "25 min", targetMin: 73 },
+    { title: "Kod Hollanda", time: "5 min", targetMin: 78 },
+    { title: "Ćwiczenie: wartości w pracy (klucz: klawisz K)", time: "15 min", targetMin: 93 },
+    { title: "Praca × wartości", time: "5 min", targetMin: 98 },
+    { title: "Przerwa główna", time: "20 min", targetMin: 118 },
+    { title: "Lab: Twoja praca jako dane (roboczo) i wybór zawodu", time: "8 + 4 min", targetMin: 130 },
+    { title: "Lab: bilans", time: "7 min", targetMin: 137 },
+    { title: "Lab: ciemna strona", time: "7 min", targetMin: 144 },
+    { title: "Lab: otoczenie i plan B", time: "7 min", targetMin: 151 },
+    { title: "Lab: wymiana w parach", time: "8 min", targetMin: 159 },
+    { title: "Matryca: karteczki par", time: "17 min, bez timera", targetMin: 176 },
+    { title: "Przerwa techniczna", time: "10 min", targetMin: 186 },
+    { title: "Kaskada 72 h / 7 dni / 30 dni", time: "30 min", targetMin: 216 },
+    { title: "Karteczki i teza", time: "15 min", targetMin: 231 },
+    { title: "Ankieta i podziękowanie", time: "10 min", targetMin: 241 }
   ];
-  const slideModule = ["I","I","I","I","I","I","II","II","II","II","II","II","II","II","II","II","III","III","III","III","III","P1","IV","IV","IV","IV","IV","IV","P2","V","VI","VI"];
-  const moduleNames = { I: "I  Otwarcie", II: "II  Szkoła a rynek", III: "III  Diagnoza", P1: "Przerwa", IV: "IV  Laboratorium zawodu", P2: "Przerwa", V: "V  Co dalej", VI: "VI  Domknięcie" };
+  const slideModule = ["I","I","I","I","I","I","II","II","II","II","II","II","II","II","II","II","II","III","III","III","III","III","P1","IV","IV","IV","IV","IV","IV","P2","V","VI","VI"];
+  const moduleNames = { I: "I  Otwarcie", II: "II  Zanim wybierzesz", III: "III  Czego chcę", P1: "Przerwa", IV: "IV  Laboratorium zawodu", P2: "Przerwa", V: "V  Co dalej", VI: "VI  Domknięcie" };
   const moduleOrder = ["I","II","III","P1","IV","P2","V","VI"];
   const WORKSHOP_MIN = 240, PACING_TOLERANCE = 5;
 
@@ -1141,6 +1154,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
     nestedIn(planPose, 470, 300, 0.24, 3),
     pose(-1500, -3700, 0.6, 9),
     pose(-300, -3300, 0.6, -8),
+    pose(-900, -4600, 0.6, -6),
     pose(500, -4300, 0.6, 12),
     pose(1700, -4600, 0.6, -5),
     pose(2600, -3700, 0.6, 14),
@@ -1283,7 +1297,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
       '<div class="t-track"><i></i></div>' +
       '<div class="t-ctrl"><button class="go" data-act="toggle">Start</button><button data-act="plus">+' + step + ' min</button><button data-act="minus">−' + step + ' min</button><button data-act="reset">Reset</button></div>' +
       '<div class="t-hint">Klawisz S: start i pauza, R: reset</div>';
-    timers[id] = { el, duration, remaining: duration, endAt: null, running: false, tick: null, step };
+    timers[id] = { el, duration, total: duration, remaining: duration, endAt: null, running: false, tick: null, step };
     el.querySelector('[data-act="toggle"]').addEventListener('click', e => { e.stopPropagation(); toggleTimer(id); });
     el.querySelector('[data-act="plus"]').addEventListener('click', e => { e.stopPropagation(); adjustTimer(id, step * 60); });
     el.querySelector('[data-act="minus"]').addEventListener('click', e => { e.stopPropagation(); adjustTimer(id, -step * 60); });
@@ -1292,9 +1306,10 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 
   function renderTimer(t) {
     t.el.querySelector('.t-digits').innerHTML = digitsHTML(fmt(Math.max(0, t.remaining)));
-    t.el.querySelector('.t-track i').style.width = (t.duration ? Math.max(0, Math.min(1, t.remaining / t.duration)) * 100 : 0) + '%';
-    t.el.querySelector('[data-act="toggle"]').textContent = t.running ? 'Pauza' : (t.remaining <= 0 ? 'Od nowa' : (t.remaining < t.duration ? 'Wznów' : 'Start'));
-    t.el.classList.toggle('paused', !t.running && t.remaining > 0 && t.remaining < t.duration);
+    t.el.querySelector('.t-label span:last-child').textContent = t.total / 60 + ' min';
+    t.el.querySelector('.t-track i').style.width = Math.max(0, Math.min(1, t.remaining / t.total)) * 100 + '%';
+    t.el.querySelector('[data-act="toggle"]').textContent = t.running ? 'Pauza' : (t.remaining <= 0 ? 'Od nowa' : (t.remaining < t.total ? 'Wznów' : 'Start'));
+    t.el.classList.toggle('paused', !t.running && t.remaining > 0 && t.remaining < t.total);
   }
   function playChime() {
     try {
@@ -1319,7 +1334,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   window.toggleTimer = function (id) {
     const t = timers[id]; if (!t) return;
     if (!t.running) {
-      if (t.remaining <= 0) t.remaining = t.duration;
+      if (t.remaining <= 0) { t.total = t.duration; t.remaining = t.duration; }
       t.el.classList.remove('ended');
       t.running = true; t.endAt = Date.now() + t.remaining * 1000;
       clearInterval(t.tick); t.tick = setInterval(() => tick(t), 250);
@@ -1329,13 +1344,14 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   window.adjustTimer = function (id, sec) {
     const t = timers[id]; if (!t) return;
     t.remaining = Math.max(0, t.remaining + sec);
+    t.total = Math.max(60, t.total + sec);
     if (t.running) t.endAt = Date.now() + t.remaining * 1000;
     if (t.remaining > 0) t.el.classList.remove('ended');
     renderTimer(t);
   };
   window.resetTimer = function (id) {
     const t = timers[id]; if (!t) return;
-    clearInterval(t.tick); t.running = false; t.endAt = null; t.remaining = t.duration;
+    clearInterval(t.tick); t.running = false; t.endAt = null; t.total = t.duration; t.remaining = t.duration;
     t.el.classList.remove('ended', 'paused'); renderTimer(t);
   };
   Object.values(timers).forEach(renderTimer);
@@ -1343,6 +1359,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
   // ----- 4. Slajdy -----
   const slides = document.querySelectorAll('.slide');
   const totalSlides = slides.length;
+  const secondsOnSlide = new Array(totalSlides).fill(0);
   let currentIndex = 0;
   let overviewShown = false;
   slides.forEach((slide, i) => placeSlide(slide, slidePoses[i]));
@@ -1384,7 +1401,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
     syncNestedSlides();
     hideValueKey();
     if (n >= 1 && !workshopRunning && workshopElapsedSeconds === 0) startMasterWorkshopTimer();
-    updateHudText(); updateMasterWorkshopDisplay();
+    updateHudText(); updateMasterWorkshopDisplay(); updateSlideTimeDisplay();
     flyCameraTo(cameraFor(slidePoses[n]));
   }
   const nextSlide = () => { if (currentIndex < totalSlides - 1) updateSlide(currentIndex + 1); };
@@ -1412,7 +1429,7 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
     if (revealed > 0) { revealed--; items[revealed].forEach(el => el.classList.remove('revealed')); syncNestedSlides(); return true; }
     return false;
   }
-  // Klucz wartości w pracy (slajd 19) tylko pod klawiszem K, żeby nie odsłonić go przypadkiem
+  // Klucz wartości w pracy (slajd 20) tylko pod klawiszem K, żeby nie odsłonić go przypadkiem
   const valueKeyHere = () => slides[currentIndex].querySelector('.value-key');
   const toggleValueKey = () => { const key = valueKeyHere(); if (key) key.classList.toggle('shown'); };
   function hideValueKey() { document.querySelectorAll('.value-key.shown').forEach(key => key.classList.remove('shown')); }
@@ -1438,9 +1455,22 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
 
   function updateLiveClock() { document.getElementById('hudLiveClock').textContent = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
   setInterval(updateLiveClock, 1000); updateLiveClock();
+
+  function formatMinutes(seconds) { return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0'); }
+  function plannedSecondsOnSlide(n) {
+    const previous = slideMetadata[n - 1];
+    return previous ? (slideMetadata[n].targetMin - previous.targetMin) * 60 : 0;
+  }
+  function updateSlideTimeDisplay() {
+    const spent = secondsOnSlide[currentIndex], planned = plannedSecondsOnSlide(currentIndex);
+    const display = document.getElementById('hudSlideTime');
+    display.textContent = planned ? formatMinutes(spent) + ' / ' + formatMinutes(planned) : formatMinutes(spent);
+    display.classList.toggle('over', planned > 0 && spent > planned);
+  }
+  setInterval(() => { if (workshopRunning) secondsOnSlide[currentIndex]++; updateSlideTimeDisplay(); }, 1000);
   function updateHudText() {
     const m = slideMetadata[currentIndex] || { title: '', time: '' };
-    document.getElementById('hudNow').textContent = String(currentIndex).padStart(2, '0') + '  ' + m.title + '  (plan: ' + m.time + ', do ' + m.targetMin + '. min)';
+    document.getElementById('hudNow').textContent = String(currentIndex).padStart(2, '0') + '  ' + m.title + '  (do ' + m.targetMin + '. min)';
     const nx = slideMetadata[currentIndex + 1];
     document.getElementById('hudNext').textContent = nx ? 'Następny: ' + nx.title : 'Ostatni slajd';
   }
@@ -1512,11 +1542,6 @@ h3 { font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
     dx < 0 ? goNext() : goPrev();
   }, { passive: true });
-
-  // ----- 8. Kod QR: wystarczy obrazek assets/qr_ankieta.png -----
-  const qr = new Image(); qr.alt = 'Kod QR do ankiety';
-  qr.onload = () => { const box = document.getElementById('qrBox'); box.innerHTML = ''; box.appendChild(qr); };
-  qr.src = 'assets/qr_ankieta.png';
 
   updateSlide(0);
 })();

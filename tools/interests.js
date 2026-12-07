@@ -17,7 +17,7 @@ const SUMMARIES = {
     A: 'tworzenie, forma, swoboda',
     S: 'pomaganie, uczenie',
     E: 'wpływ, sprzedaż, ryzyko',
-    C: 'porządek, liczby, procedury',
+    C: 'dane, liczby, procedury',
 };
 
 const saved = readSaved(STORAGE_KEY);

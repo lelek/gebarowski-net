@@ -4,7 +4,7 @@ export default {
     "types": [
       {
         "letter": "R",
-        "name": "Realistyczny"
+        "name": "Praktyczny"
       },
       {
         "letter": "I",
@@ -24,7 +24,7 @@ export default {
       },
       {
         "letter": "C",
-        "name": "Konwencjonalny"
+        "name": "Porządkujący"
       }
     ],
     "items": [
